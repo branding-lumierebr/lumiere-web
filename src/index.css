@@ -1,5 +1,6 @@
 @import "./core/styles/common.css";
 @import "./core/styles/variables.css";
+@import "tailwindcss";
 
 *,
 *::before,

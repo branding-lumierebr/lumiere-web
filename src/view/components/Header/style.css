@@ -5,7 +5,6 @@
   z-index: 10;
   height: fit-content;
   background: var(--navy);
-  padding: 20px 0 20px 0;
 }
 
 .header__in {
