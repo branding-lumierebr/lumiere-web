@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { asset } from "@core/utils/asset";
+import Reveal from "@view/components/Reveal";
 import "./style.css";
 
 const palette = ["#00a3d3", "#3f93ad", "#136e87", "#e0bb3d", "#f7931e"];
@@ -8,7 +9,7 @@ export default function Section_04() {
   return (
     <section id="projetos" className="projects">
       <div className="container projects__in">
-        <div>
+        <Reveal direction="left">
           <p className="eyebrow">
             <b>04</b> - Projetos selecionados
           </p>
@@ -26,8 +27,8 @@ export default function Section_04() {
           <a className="btn btn--solid" href="#projetos">
             Ver todos os projetos <ArrowRight size={22} />
           </a>
-        </div>
-        <article className="project">
+        </Reveal>
+        <Reveal as="article" className="project" direction="right" delay={0.12}>
           <img
             className="project__img"
             src={asset("assets/images/natu_life_irl.jpg")}
@@ -50,7 +51,7 @@ export default function Section_04() {
             </div>
             <a href="#projetos">Explorar Projeto</a>
           </div>
-        </article>
+        </Reveal>
       </div>
     </section>
   );

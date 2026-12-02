@@ -1,17 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import { asset } from "@core/utils/asset";
+import Reveal from "@view/components/Reveal";
 import "./style.css";
 
 export default function Section_05() {
   return (
     <section id="sobre" className="about">
       <div className="container about__in">
-        <img
-          className="about__img"
-          src={asset("assets/images/lumiere_logo_square.jpg")}
-          alt="Equipe Lumière"
-        />
-        <div>
+        <Reveal direction="left">
+          <img
+            className="about__img"
+            src={asset("assets/images/lumiere_logo_square.jpg")}
+            alt="Equipe Lumière"
+          />
+        </Reveal>
+        <Reveal direction="right" delay={0.1}>
           <p className="eyebrow">
             <b>06</b> - Sobre
           </p>
@@ -27,7 +30,7 @@ export default function Section_05() {
           <a className="btn btn--outline" href="#sobre">
             Conheça mais <ArrowRight size={22} />
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,4 +1,11 @@
 import { Star } from "lucide-react";
+import { m } from "motion/react";
+import Reveal from "@view/components/Reveal";
+import {
+  staggerGroup,
+  staggerItem,
+  viewport,
+} from "@view/components/revealConfig";
 import "./style.css";
 
 const reviews = [0, 1, 2];
@@ -7,17 +14,25 @@ export default function Section_06() {
   return (
     <section className="reviews">
       <div className="container">
-        <p className="eyebrow">
-          <b>07</b> - Depoimentos
-        </p>
-        <h2 className="title">
-          Experiências reais
-          <br />
-          de quem construiu sua marca
-        </h2>
-        <div className="cards">
+        <Reveal direction="up">
+          <p className="eyebrow">
+            <b>07</b> - Depoimentos
+          </p>
+          <h2 className="title">
+            Experiências reais
+            <br />
+            de quem construiu sua marca
+          </h2>
+        </Reveal>
+        <m.div
+          className="cards"
+          variants={staggerGroup}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           {reviews.map((r) => (
-            <figure className="review" key={r}>
+            <m.figure variants={staggerItem} className="review" key={r}>
               <p>
                 “Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua. “
@@ -34,9 +49,9 @@ export default function Section_06() {
                   </div>
                 </div>
               </figcaption>
-            </figure>
+            </m.figure>
           ))}
-        </div>
+        </m.div>
       </div>
     </section>
   );

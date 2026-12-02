@@ -1,5 +1,6 @@
 import { Compass, Eye, Sparkle } from "lucide-react";
 import { asset } from "@core/utils/asset";
+import Reveal from "@view/components/Reveal";
 import "./style.css";
 
 const pillars = [
@@ -16,7 +17,7 @@ export default function Section_02() {
   return (
     <section id="proposito" className="purpose">
       <div className="container purpose__in">
-        <div>
+        <Reveal direction="left">
           <p className="eyebrow">
             <b>02</b> - O propósito
           </p>
@@ -33,23 +34,27 @@ export default function Section_02() {
           </p>
           <hr />
           <div className="pillars">
-            {pillars.map(({ icon: Icon, title, text }) => (
-              <div key={title}>
+            {pillars.map(({ icon: Icon, title, text }, i) => (
+              <Reveal key={title} direction="up" delay={i * 0.08}>
                 <Icon size={20} strokeWidth={1.5} />
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="purpose__img-wrapper">
+        <Reveal
+          className="purpose__img-wrapper"
+          direction="right"
+          delay={0.12}
+        >
           <img
             className="purpose__img"
             src={asset("assets/images/section_02.jpg")}
             alt="Esboços de lanternas e paleta de cores"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );
