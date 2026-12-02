@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { asset } from "@core/utils/asset";
 import "./style.css";
 
 const palette = ["#00a3d3", "#3f93ad", "#136e87", "#e0bb3d", "#f7931e"];
@@ -29,7 +30,7 @@ export default function Section_04() {
         <article className="project">
           <img
             className="project__img"
-            src="/assets/images/natu_life_irl.jpg"
+            src={asset("assets/images/natu_life_irl.jpg")}
             alt="Aplicações da marca Natu Life"
           />
           <h3>

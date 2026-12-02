@@ -1,3 +1,4 @@
+import { asset } from "@core/utils/asset";
 import "./style.css";
 
 export default function Footer() {
@@ -5,7 +6,10 @@ export default function Footer() {
     <footer id="contato">
       <div className="stripe" />
       <div className="footer">
-        <img src="/images/logo-footer.svg" alt="Lumière Branding" />
+        <img
+          src={asset("assets/images/lumiere_logo_h.png")}
+          alt="Lumière Branding"
+        />
       </div>
     </footer>
   );

@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { asset } from "@core/utils/asset";
 import "./style.css";
 
 export default function Section_05() {
@@ -7,7 +8,7 @@ export default function Section_05() {
       <div className="container about__in">
         <img
           className="about__img"
-          src="/assets/images/lumiere_logo_square.jpg"
+          src={asset("assets/images/lumiere_logo_square.jpg")}
           alt="Equipe Lumière"
         />
         <div>

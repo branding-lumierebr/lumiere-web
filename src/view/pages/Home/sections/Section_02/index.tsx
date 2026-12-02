@@ -1,4 +1,5 @@
 import { Compass, Eye, Sparkle } from "lucide-react";
+import { asset } from "@core/utils/asset";
 import "./style.css";
 
 const pillars = [
@@ -45,7 +46,7 @@ export default function Section_02() {
         <div className="purpose__img-wrapper">
           <img
             className="purpose__img"
-            src="/assets/images/section_02.jpg"
+            src={asset("assets/images/section_02.jpg")}
             alt="Esboços de lanternas e paleta de cores"
           />
         </div>

@@ -1,13 +1,15 @@
 import "./index.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter } from "react-router";
+import { BrowserRouter } from "react-router";
 import { Router } from "./Routes";
+import ScrollManager from "./view/components/ScrollManager";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollManager />
       <Router />
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>,
 );

@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { asset } from "@core/utils/asset";
 import "./style.css";
 
 export default function Section_01() {
@@ -32,7 +33,7 @@ export default function Section_01() {
 
         <img
           className="hero__art"
-          src="/assets/images/lamp.svg"
+          src={asset("assets/images/lamp.svg")}
           alt="Ilustração de uma lanterna"
         />
       </div>

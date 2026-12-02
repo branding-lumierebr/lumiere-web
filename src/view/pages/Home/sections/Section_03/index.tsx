@@ -1,20 +1,21 @@
+import { asset } from "@core/utils/asset";
 import "./style.css";
 
 const steps = [
   {
     tag: "01 / Estratégia",
     title: "Encontrar a essência",
-    img: "/assets/images/section_03-1.jpg",
+    img: "assets/images/section_03-1.jpg",
   },
   {
     tag: "02 / Identidade",
     title: "Dar forma à ideia",
-    img: "/assets/images/section_03-2.jpg",
+    img: "assets/images/section_03-2.jpg",
   },
   {
     tag: "03 / Aplicações",
     title: "Preparar para o mundo",
-    img: "/assets/images/section_03-3.jpg",
+    img: "assets/images/section_03-3.jpg",
   },
 ];
 
@@ -40,7 +41,7 @@ export default function Section_03() {
         <div className="cards">
           {steps.map((s) => (
             <article className="card" key={s.tag}>
-              <img src={s.img} alt="" />
+              <img src={asset(s.img)} alt="" />
               <div className="card__body">
                 <p className="card__tag">{s.tag}</p>
                 <h3>{s.title}</h3>

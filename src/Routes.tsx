@@ -5,8 +5,8 @@ import Error from "./view/pages/Error";
 export const Router = () => {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/home" replace />} />
-      <Route path="/home" element={<Home />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/home" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Error />} />
     </Routes>
   );
