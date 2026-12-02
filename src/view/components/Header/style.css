@@ -1,0 +1,40 @@
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: fit-content;
+  background: var(--navy);
+  padding: 20px 0 20px 0;
+}
+
+.header__in {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1370px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.header__logo {
+  height: 90px;
+}
+.header__nav {
+  display: flex;
+  gap: 40px;
+  font: 400 20px var(--serif);
+  letter-spacing: 0.06em;
+  color: #e8e0d2;
+}
+.header__nav a:hover,
+.header__nav a[aria-current] {
+  color: var(--bronze);
+}
+.header .btn {
+  height: 50px;
+  font-size: 16px;
+  padding: 0 28px;
+  border-radius: 12px;
+  color: var(--bronze);
+}

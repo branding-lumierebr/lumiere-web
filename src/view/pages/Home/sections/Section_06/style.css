@@ -1,0 +1,47 @@
+/* 06 Depoimentos */
+.reviews {
+  min-height: 613px;
+  background: var(--cream);
+  padding-block: 60px;
+}
+.reviews .title {
+  margin-bottom: 48px;
+}
+.review {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.review > p {
+  font: 400 20px/1.35 var(--serif);
+}
+.review__who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.review__who i {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ece7df;
+  flex: none;
+}
+.review__who strong {
+  display: block;
+  font-size: 18px;
+}
+.review__who span {
+  font-size: 18px;
+  color: var(--muted);
+}
+.stars {
+  display: flex;
+  gap: 2px;
+  color: var(--bronze);
+  margin-top: 2px;
+}

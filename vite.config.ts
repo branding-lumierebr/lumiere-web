@@ -1,0 +1,26 @@
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import { defineConfig } from "vite";
+import path from "path";
+import tailwindcss from "@tailwindcss/vite";
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    babel({ presets: [reactCompilerPreset()] }),
+  ],
+  server: {
+    host: "0.0.0.0",
+    port: 5173,
+  },
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "./src"),
+      "@core": path.resolve(import.meta.dirname, "./src/core"),
+      "@view": path.resolve(import.meta.dirname, "./src/view"),
+    },
+  },
+  base: "/lumiere-web/",
+});

@@ -1,0 +1,14 @@
+:root {
+  --navy: #0b1528;
+  --navy-2: #1d3160;
+  --bronze: #b7803f;
+  --bronze-soft: #c9955a;
+  --cream: #f5efe8;
+  --paper: #f9f6f1;
+  --ink: #1c2030;
+  --muted: #565a68;
+  --line: #e2dbd0;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Montserrat", system-ui, sans-serif;
+  --frame-h: 1020px;
+}

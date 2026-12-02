@@ -1,0 +1,52 @@
+/* 01 Hero */
+.hero {
+  min-height: calc(100dvh - 120px);
+  background: var(--cream);
+  border-radius: 0 0 32px 32px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.hero__in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+.hero__tags {
+  display: flex;
+  gap: 32px;
+  font: 600 22px var(--serif);
+  letter-spacing: 0.2em;
+  margin-bottom: 26px;
+}
+.hero h1 {
+  font-size: clamp(40px, 4.25vw, 68px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 36px;
+  max-width: 640px;
+}
+.hero h1 span {
+  color: var(--bronze);
+}
+.hero .text {
+  max-width: 664px;
+  margin-bottom: 40px;
+}
+.hero__cta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero__art {
+  justify-self: center;
+  width: min(100%, 400px);
+}
+.hero__down {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--bronze);
+}

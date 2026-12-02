@@ -1,0 +1,19 @@
+/* Footer */
+.stripe {
+  height: 16px;
+  background: linear-gradient(
+    90deg,
+    var(--navy) 0 50%,
+    var(--navy-2) 50% 75%,
+    var(--bronze) 75%
+  );
+}
+.footer {
+  background: var(--navy);
+  height: 322px;
+  display: grid;
+  place-items: center;
+}
+.footer img {
+  height: 190px;
+}
