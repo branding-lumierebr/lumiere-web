@@ -22,5 +22,4 @@ export default defineConfig({
       "@view": path.resolve(import.meta.dirname, "./src/view"),
     },
   },
-  base: "/lumiere-web/",
 });

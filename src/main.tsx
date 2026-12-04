@@ -10,9 +10,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
-          <ScrollManager />
+        <BrowserRouter>
           <Router />
+          <ScrollManager />
         </BrowserRouter>
       </LazyMotion>
     </MotionConfig>
