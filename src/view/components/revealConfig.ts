@@ -3,7 +3,7 @@ import type { Variants } from "motion/react";
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const viewport = {
-  once: false,
+  once: true,
   amount: "some",
   margin: "0px 0px -10% 0px",
 } as const;

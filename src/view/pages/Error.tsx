@@ -1,13 +1,14 @@
+import Container from "@view/components/Container";
+
 export default function Error() {
   return (
-    <div
-      className="container"
-      style={{ padding: "120px 0", textAlign: "center" }}
-    >
-      <h1 className="title">Página não encontrada</h1>
-      <p className="text" style={{ margin: "16px 0 32px" }}>
+    <Container className="py-[120px] text-center">
+      <h1 className="text-[clamp(30px,3.2vw,44px)] leading-[1.28]">
+        Página não encontrada
+      </h1>
+      <p className="mt-4 mb-8 text-xl leading-[1.45]">
         O endereço que você acessou não existe.
       </p>
-    </div>
+    </Container>
   );
 }
