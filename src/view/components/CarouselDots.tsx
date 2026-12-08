@@ -34,7 +34,7 @@ export default function CarouselDots({ scroller, count }: CarouselDotsProps) {
 
   return (
     <div
-      className="mt-5 flex items-center justify-center gap-2 max-xs:mt-4 md:hidden"
+      className="mt-5 hidden items-center justify-center gap-2 max-xs:mt-4 max-md:flex"
       aria-hidden="true"
     >
       {Array.from({ length: count }).map((_, i) => (

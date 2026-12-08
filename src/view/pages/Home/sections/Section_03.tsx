@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { m } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { asset } from "@core/utils/asset";
 import Reveal from "@view/components/Reveal";
 import CarouselDots from "@view/components/CarouselDots";
@@ -16,24 +16,28 @@ const steps = [
     tag: "01 / Estratégia",
     title: "Encontrar a essência",
     img: "assets/images/section_03-1.jpg",
+    text: "Investigamos o universo do negócio para definir posicionamento, personalidade e direção de marca.",
   },
   {
     tag: "02 / Identidade",
     title: "Dar forma à ideia",
     img: "assets/images/section_03-2.jpg",
+    text: "Criamos sistemas visuais que traduzem a essência da marca em logotipos, tipografia, cores e elementos gráficos.",
   },
   {
     tag: "03 / Aplicações",
     title: "Preparar para o mundo",
     img: "assets/images/section_03-3.jpg",
+    text: "Levamos a identidade para os pontos de contato da marca, criando uma experiência visual coerente e memorável.",
   },
 ];
 
 const carousel =
-  "grid grid-cols-3 gap-[41px] max-lg:grid-cols-2 max-lg:gap-6 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:mx-[calc(-1*var(--gutter))] max-md:px-[var(--gutter)] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden";
+  "grid grid-cols-3 gap-[41px] max-lg:grid-cols-2 max-lg:gap-6 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:mx-[calc(-1*var(--gutter))] max-md:px-[var(--gutter)] max-md:[scroll-padding-inline:var(--gutter)] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden";
 
 export default function Section_03() {
   const cardsRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   return (
     <section className="min-h-[788px] bg-paper py-[60px] max-lg:min-h-0 max-lg:py-14 max-md:py-12 max-md:pb-14">
@@ -47,24 +51,25 @@ export default function Section_03() {
               para o seu negócio
             </h2>
             <p className="max-w-[800px] border-l border-muted pl-6 text-[19px] max-lg:mt-4 max-lg:border-l-0 max-lg:pl-0 max-md:text-base">
-              Mais que um logotipo, criamos um sistema completo de identidade,
-              estratégia e aplicações para que sua marca funcione em todos os
-              pontos de contato, do digital ao físico.
+              Mais do que criar um logotipo, desenvolvemos identidades que
+              conectam estratégia, estética e propósito. Cada elemento é pensado
+              para construir uma marca consistente, reconhecível e preparada
+              para crescer.
             </p>
           </div>
         </Reveal>
         <m.div
           ref={cardsRef}
           className={carousel}
-          variants={staggerGroup}
-          initial="hidden"
-          whileInView="visible"
+          variants={reduce ? undefined : staggerGroup}
+          initial={reduce ? undefined : "hidden"}
+          whileInView={reduce ? undefined : "visible"}
           viewport={viewport}
         >
           {steps.map((s) => (
             <m.article
               key={s.tag}
-              variants={staggerItem}
+              variants={reduce ? undefined : staggerItem}
               className="overflow-hidden rounded-2xl border border-line bg-white max-md:basis-[85%] max-md:shrink-0 max-md:snap-start max-xs:basis-[88%]"
             >
               <img
@@ -82,7 +87,7 @@ export default function Section_03() {
                   {s.title}
                 </h3>
                 <p className="font-serif text-[18px] text-muted max-md:text-base">
-                  “Lorem ipsum dolor sit amet, consectetur adipiscing elit“
+                  {s.text}
                 </p>
               </div>
             </m.article>

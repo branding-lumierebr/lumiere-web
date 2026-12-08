@@ -22,15 +22,18 @@ export default function Section_05() {
           />
         </Reveal>
         <Reveal direction="right" delay={0.1}>
-          <Eyebrow number="06" label="Sobre" />
+          <Eyebrow number="05" label="Sobre" />
           <h2 className="mb-6 max-w-[641px] text-[clamp(30px,3.2vw,44px)] leading-[1.28] max-md:mb-[18px] max-md:text-[clamp(26px,6.4vw,34px)] max-md:leading-[1.3] max-xs:text-[clamp(24px,7.4vw,30px)]">
             Toda marca merece ser compreendida antes de ser desenhada
           </h2>
           <p className="mb-8 text-xl leading-[1.45] max-md:mb-6 max-md:text-[17px]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip.
+            Na Lumière, acreditamos que identidade vai muito além da aparência.
+            É a maneira como uma ideia ganha significado, personalidade e
+            presença no mundo.
+            <br />
+            Nosso olhar une sensibilidade estética e pensamento estratégico para
+            construir marcas que não apenas sejam bonitas, mas que tenham algo
+            verdadeiro a comunicar.
           </p>
           <Button href="#sobre" variant="outline" className="max-md:w-full">
             Conheça mais <ArrowRight size={22} />

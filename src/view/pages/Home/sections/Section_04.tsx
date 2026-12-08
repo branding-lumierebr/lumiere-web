@@ -22,22 +22,16 @@ export default function Section_04() {
             ganharam forma
           </h2>
           <p className="my-6 mb-10 text-[19px] leading-[1.45] max-md:my-[18px] max-md:mb-7 max-md:text-[17px]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip.
+            Cada projeto carrega uma história, um propósito e uma personalidade
+            própria. Conheça algumas das identidades que desenvolvemos e
+            descubra como ideias diferentes podem ganhar expressões únicas.
           </p>
           <Button href="#projetos" variant="solid">
             Ver todos os projetos <ArrowRight size={22} />
           </Button>
         </Reveal>
 
-        <Reveal
-          as="article"
-          className="min-w-0"
-          direction="right"
-          delay={0.12}
-        >
+        <Reveal as="article" className="min-w-0" direction="right" delay={0.12}>
           <img
             className="mb-6 h-[253px] w-full rounded-[24px_24px_80px_24px] object-cover max-md:mb-[18px] max-md:h-auto max-md:aspect-[4/3] max-md:rounded-[20px_20px_48px_20px] max-xs:aspect-square"
             src={asset("assets/images/natu_life_irl.jpg")}
@@ -51,8 +45,8 @@ export default function Section_04() {
             Identidade Visual
           </h3>
           <p className="mt-2 text-[19px] text-muted max-md:text-base">
-            Uma identidade construída a partir de cores vibrantes. elementos
-            cítricos e aplicações consistentes de diferentes pontos de contato.
+            Uma identidade construída a partir de cores vibrantes, elementos
+            cítricos e aplicações consistentes em diferentes pontos de contato.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-between gap-4 max-md:mt-6 max-xs:justify-start">
             <div className="flex gap-2" aria-hidden="true">

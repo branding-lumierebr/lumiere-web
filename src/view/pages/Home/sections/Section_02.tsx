@@ -5,13 +5,21 @@ import Container from "@view/components/Container";
 import Eyebrow from "@view/components/Eyebrow";
 
 const pillars = [
-  { icon: Sparkle, title: "Essência", text: "oque torna seu negócio único" },
+  {
+    icon: Sparkle,
+    title: "Essência",
+    text: "Descobrimos o que torna seu negócio único e o que merece ser comunicado.",
+  },
   {
     icon: Compass,
     title: "Direção",
-    text: "Como sua marca quer se posicionar",
+    text: "Definimos como sua marca deseja se posicionar e ser percebida.",
   },
-  { icon: Eye, title: "Expressão", text: "Como tudo isso ganha forma visual" },
+  {
+    icon: Eye,
+    title: "Expressão",
+    text: "Transformamos estratégia em elementos visuais que dão forma à sua identidade.",
+  },
 ];
 
 export default function Section_02() {
@@ -29,17 +37,25 @@ export default function Section_02() {
             existe uma idéia.
           </h2>
           <p className="max-w-[773px] text-[19px] leading-[1.45] max-md:text-[17px]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip.
+            Uma marca não começa nas cores, nas fontes ou nos símbolos. Começa
+            naquilo que torna um negócio diferente.
+            <br />
+            Buscamos compreender sua essência, seus objetivos e a percepção que
+            deseja construir. A partir disso, desenvolvemos uma direção criativa
+            capaz de traduzir sua personalidade em uma identidade autêntica.
           </p>
           <hr className="my-10 h-px w-[190px] border-0 bg-muted max-md:my-7 max-md:w-full" />
           <div className="grid grid-cols-3 gap-6 max-md:grid-cols-1 max-md:gap-5">
             {pillars.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} direction="up" delay={i * 0.08}>
-                <Icon size={20} strokeWidth={1.5} className="mb-2.5 text-bronze" />
-                <h3 className="text-[30px] font-normal max-md:text-2xl">{title}</h3>
+                <Icon
+                  size={20}
+                  strokeWidth={1.5}
+                  className="mb-2.5 text-bronze"
+                />
+                <h3 className="text-[30px] font-normal max-md:text-2xl">
+                  {title}
+                </h3>
                 <p className="max-w-[190px] text-[15px] text-muted max-md:max-w-none">
                   {text}
                 </p>
