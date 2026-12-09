@@ -4,13 +4,16 @@ type Variant = "solid" | "outline";
 type Size = "md" | "sm";
 
 interface ButtonProps {
-  href: string;
+  /** Com `href` vira link; sem, um <button> (ex.: abrir o modal de contato). */
+  href?: string;
   children: ReactNode;
   variant?: Variant;
   size?: Size;
   className?: string;
   "aria-label"?: string;
   onClick?: () => void;
+  target?: string;
+  rel?: string;
 }
 
 const base =
@@ -34,12 +37,17 @@ export default function Button({
   className = "",
   ...rest
 }: ButtonProps) {
+  const classes =
+    `${base} ${sizes[size]} ${variants[variant]} ${className}`.trim();
+  if (href === undefined) {
+    return (
+      <button type="button" className={`${classes} cursor-pointer`} {...rest}>
+        {children}
+      </button>
+    );
+  }
   return (
-    <a
-      href={href}
-      className={`${base} ${sizes[size]} ${variants[variant]} ${className}`.trim()}
-      {...rest}
-    >
+    <a href={href} className={classes} {...rest}>
       {children}
     </a>
   );

@@ -4,6 +4,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { asset } from "@core/utils/asset";
 import { EASE } from "./revealConfig";
 import Button from "./Button";
+import { useContactModal } from "./contact/contactStore";
 
 const links = [
   { label: "Início", href: "#inicio" },
@@ -14,6 +15,7 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const showContact = useContactModal((state) => state.show);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -101,10 +103,10 @@ export default function Header() {
         </nav>
 
         <Button
-          href="#contato"
           variant="outline"
           size="sm"
           className="max-lg:hidden"
+          onClick={showContact}
         >
           Iniciar um Projeto <ArrowRight size={18} />
         </Button>
@@ -181,10 +183,12 @@ export default function Header() {
                 }}
               >
                 <Button
-                  href="#contato"
                   variant="solid"
                   className="w-full"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    setOpen(false);
+                    showContact();
+                  }}
                 >
                   Iniciar um Projeto <ArrowRight size={20} />
                 </Button>

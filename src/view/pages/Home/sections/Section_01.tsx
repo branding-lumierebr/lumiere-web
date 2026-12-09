@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { asset } from "@core/utils/asset";
@@ -9,13 +10,27 @@ import {
 } from "@view/components/revealConfig";
 import Button from "@view/components/Button";
 import Container from "@view/components/Container";
+import ErrorBoundary from "@view/components/ErrorBoundary";
+import { useContactModal } from "@view/components/contact/contactStore";
+
+// three.js fica num chunk próprio, buscado depois do bundle principal.
+const LanternScene = lazy(() => import("@view/components/LanternScene"));
 
 const artClass =
-  "w-full max-w-[400px] justify-self-center max-lg:max-w-[320px] max-md:order-first max-md:max-w-[286px] max-xs:max-w-[231px]";
+  "aspect-[3/4] w-full max-w-[528px] justify-self-center max-lg:max-w-[384px] max-md:order-first max-md:max-w-[360px] max-xs:max-w-[300px]";
 
 export default function Section_01() {
   const reduce = useReducedMotion();
-  const art = asset("assets/images/lamp.svg");
+  const showContact = useContactModal((state) => state.show);
+  // Ilustração estática, caso o chunk do three.js falhe ao carregar.
+  const fallback = (
+    <img
+      className="size-full object-contain"
+      src={asset("assets/images/lamp.svg")}
+      alt="Ilustração de uma lanterna"
+      decoding="async"
+    />
+  );
 
   return (
     <section
@@ -58,7 +73,11 @@ export default function Section_01() {
             variants={reduce ? undefined : staggerItem}
             className="flex flex-wrap gap-6 max-md:flex-col max-md:items-stretch max-md:gap-3"
           >
-            <Button href="#contato" variant="solid" className="max-md:w-full">
+            <Button
+              variant="solid"
+              className="max-md:w-full"
+              onClick={showContact}
+            >
               Vamos Conversar <ArrowRight size={22} />
             </Button>
             <Button
@@ -71,27 +90,19 @@ export default function Section_01() {
           </m.div>
         </m.div>
 
-        {reduce ? (
-          <img
-            className={artClass}
-            src={art}
-            alt="Ilustração de uma lanterna"
-            fetchPriority="high"
-            decoding="async"
-          />
-        ) : (
-          <m.img
-            className={artClass}
-            src={art}
-            alt="Ilustração de uma lanterna"
-            fetchPriority="high"
-            decoding="async"
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={viewport}
-            transition={{ duration: 1, ease: EASE, delay: 0.25 }}
-          />
-        )}
+        <m.div
+          className={artClass}
+          initial={reduce ? undefined : { opacity: 0, scale: 0.97 }}
+          whileInView={reduce ? undefined : { opacity: 1, scale: 1 }}
+          viewport={viewport}
+          transition={{ duration: 1, ease: EASE, delay: 0.25 }}
+        >
+          <ErrorBoundary fallback={fallback}>
+            <Suspense fallback={<div className="size-full" />}>
+              <LanternScene className="size-full" />
+            </Suspense>
+          </ErrorBoundary>
+        </m.div>
       </Container>
       <a
         className="absolute bottom-9 left-1/2 -translate-x-1/2 text-bronze max-md:hidden [@media(max-height:700px)]:hidden"
