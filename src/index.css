@@ -98,3 +98,51 @@
   width: min(1350px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
+
+/*
+ * Ícone da Lumière (hero), depois da montagem: pêndulo pendurado no topo do
+ * viewBox e giro lento da estrela, como na ilustração original (lamp.svg).
+ * O pêndulo parte do repouso (`lumiere-swing-in`) e só então entra no ciclo.
+ */
+.lumiere-swing {
+  transform-origin: 126.5px 0px;
+  animation:
+    lumiere-swing-in 1.5s ease-in-out,
+    lumiere-swing 3s ease-in-out 1.5s infinite alternate;
+}
+
+.lumiere-spin {
+  transform-origin: 126.188px 270px;
+  animation: lumiere-spin 50s linear infinite;
+}
+
+@keyframes lumiere-swing-in {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes lumiere-swing {
+  from {
+    transform: rotate(2.2deg);
+  }
+  to {
+    transform: rotate(-2.2deg);
+  }
+}
+
+@keyframes lumiere-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumiere-swing,
+  .lumiere-spin {
+    animation: none;
+  }
+}
