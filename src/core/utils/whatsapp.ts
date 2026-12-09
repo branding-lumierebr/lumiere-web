@@ -2,7 +2,7 @@
  * Número do WhatsApp da Lumière no formato internacional, só dígitos: código do país + DDD + número
  * (ex.: 5511999999999). Sem "+", espaços, parênteses ou zeros à esquerda.
  */
-export const WHATSAPP_NUMBER = "5500000000000";
+export const WHATSAPP_NUMBER = "5562920004722";
 
 /**
  * Link oficial de conversa direta do WhatsApp (https://faq.whatsapp.com/5913398998672934):
